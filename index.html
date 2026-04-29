@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .screen {
+            display: none;
+            padding: 20px;
+        }
+
+        .screen.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="screen1" class="screen active">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.RWKrfr2mJ24c9w4eHGHnuAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt=""
+            width="300">
+        <h2>Step 1: Your Name</h2>
+        <input type="text" id="nameInput" placeholder="Enter your name">
+        <button onclick="goToScreen2()">Next</button>
+    </div>
+
+    <div id="screen2" class="screen">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.RWKrfr2mJ24c9w4eHGHnuAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt=""
+            width="300">
+        <h2>Step 2: About You</h2>
+        <input type="number" id="ageInput" placeholder="Your age">
+        <input type="text" id="hobbyInput" placeholder="i like to...">
+        <button onclick="submitData()">Submit</button>
+    </div>
+
+    <div id="screen3" class="screen">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.RWKrfr2mJ24c9w4eHGHnuAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt=""
+            width="300">
+        <h2>Thanks!</h2>
+        <p id="result"></p>
+        <a href="https://choiceschool.com/admissions/">book admissions now</a>
+    </div>
+
+    <script>
+        const userData = {};
+
+        // Messages tied to specific hobby keywords
+        const hobbyMessages = {
+            read: "Our library has thousands of books waiting for you!",
+            book: "Our library has thousands of books waiting for you!",
+            paint: "You'll love our art studio and creative workshops!",
+            draw: "You'll love our art studio and creative workshops!",
+            sing: "Our music program will help your talent shine!",
+            music: "Our music program will help your talent shine!",
+            dance: "Our dance studio is the perfect place for you!",
+            sport: "Join our sports teams and stay active every day!",
+            play: "Join our sports teams and stay active every day!",
+            code: "Our coding club builds amazing projects together!",
+            game: "Our gaming and coding club is going to love you!",
+            cook: "Our culinary classes will sharpen your skills!",
+            write: "Our writing club is looking for new voices like yours!"
+        };
+
+        // Generic fallback messages, picked randomly
+        const genericMessages = [
+            "This school is the right choice for you!",
+            "You're going to fit in perfectly here!",
+            "Great things are waiting for you at our school!",
+            "We can't wait to welcome you!",
+            "You'll grow and thrive with us!",
+            "This is the start of an amazing journey!"
+        ];
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function goToScreen2() {
+            userData.name = document.getElementById('nameInput').value;
+            showScreen('screen2');
+        }
+
+        function getMessage(hobby) {
+            const lower = hobby.toLowerCase();
+
+            // Check if the hobby contains any keyword we recognize
+            for (const keyword in hobbyMessages) {
+                if (lower.includes(keyword)) {
+                    return hobbyMessages[keyword];
+                }
+            }
+
+            // No keyword matched — pick a random generic message
+            const randomIndex = Math.floor(Math.random() * genericMessages.length);
+            return genericMessages[randomIndex];
+        }
+
+        function submitData() {
+            userData.age = document.getElementById('ageInput').value;
+            userData.hobby = document.getElementById('hobbyInput').value;
+
+            const personalMessage = getMessage(userData.hobby);
+
+            document.getElementById('result').textContent =
+                `Hi ${userData.name}! You're ${userData.age} and you like to ${userData.hobby}. ${personalMessage}`;
+
+            console.log('Collected data:', userData);
+
+            showScreen('screen3');
+        }
+    </script>
+
+</body>
+
+</html>
